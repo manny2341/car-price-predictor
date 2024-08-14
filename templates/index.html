@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Car Price Predictor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Car Price Predictor</h1>
+      <p class="subtitle">Enter the car details below to get an estimated price.</p>
+    </header>
+
+    <!-- Result Banner -->
+    {% if prediction %}
+      {% if prediction.error %}
+        <div class="result error">
+          <h2>Something went wrong</h2>
+          <p>{{ prediction.error }}</p>
+        </div>
+      {% else %}
+        <div class="result success">
+          <p class="result-label">Estimated Price for a</p>
+          <h2>{{ prediction.colour }} {{ prediction.make }} ({{ prediction.doors }} doors)</h2>
+          <div class="price-tag">{{ prediction.price }}</div>
+          <p class="result-sub">Based on {{ prediction.odometer }} on the odometer</p>
+        </div>
+      {% endif %}
+    {% endif %}
+
+    <!-- Input Form -->
+    <form action="/predict" method="POST">
+      <div class="form-grid">
+
+        <!-- Make -->
+        <div class="field">
+          <label>Car Make (Brand)</label>
+          <select name="make" required>
+            <option value="" disabled selected>Select brand</option>
+            <option value="BMW">BMW</option>
+            <option value="Honda">Honda</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Toyota">Toyota</option>
+          </select>
+        </div>
+
+        <!-- Colour -->
+        <div class="field">
+          <label>Car Colour</label>
+          <select name="colour" required>
+            <option value="" disabled selected>Select colour</option>
+            <option value="Black">Black</option>
+            <option value="Blue">Blue</option>
+            <option value="Green">Green</option>
+            <option value="Red">Red</option>
+            <option value="White">White</option>
+          </select>
+        </div>
+
+        <!-- Doors -->
+        <div class="field">
+          <label>Number of Doors</label>
+          <select name="doors" required>
+            <option value="" disabled selected>Select doors</option>
+            <option value="3">3 Doors</option>
+            <option value="4">4 Doors</option>
+            <option value="5">5 Doors</option>
+          </select>
+        </div>
+
+        <!-- Odometer -->
+        <div class="field">
+          <label>Odometer Reading (KM)</label>
+          <input type="number" name="odometer" min="0" max="500000"
+                 placeholder="e.g. 50000" required />
+          <small>How many kilometres the car has driven</small>
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn">Predict Car Price</button>
+    </form>
+
+    <footer>
+      <p>Predictions are estimates based on historical car sales data. Actual prices may vary.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
